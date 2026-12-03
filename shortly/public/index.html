@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shortly – Fast & Simple Link Shortener</title>
+<meta name="description" content="Lambe URLs ko chhota karo, custom naam do aur clicks track karo. Free aur fast.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔗%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<div class="wrap">
+  <nav><span class="logo">🔗 Shortly</span></nav>
+  <h1>Lambe links ko <br>chhota banao.</h1>
+  <p class="sub">Free, fast aur simple. Custom naam rakho aur clicks track karo.</p>
+  <div class="card">
+    <form id="form" autocomplete="off">
+      <div class="field">
+        <input id="url" type="text" inputmode="url" placeholder="Apna lamba link yahan paste karo" required aria-label="Long URL">
+        <button id="go" type="submit">Shorten</button>
+      </div>
+      <details><summary>Custom naam (optional)</summary>
+        <div class="alias"><span id="host"></span><input id="alias" type="text" maxlength="30" placeholder="my-link" aria-label="Custom alias"></div>
+      </details>
+    </form>
+    <div id="msg" role="status"></div>
+    <div id="result"><a id="shortLink" href="#" target="_blank" rel="noopener"></a><button class="ghost" id="copyNew" type="button">Copy</button></div>
+  </div>
+  <h2>Aapke recent links</h2>
+  <div class="card" id="list"></div>
+  <div class="feats">
+    <div><b>⚡ Fast redirect</b>Seedha original page par.</div>
+    <div><b>✏️ Custom links</b>Apna khud ka naam rakho.</div>
+    <div><b>📊 Click stats</b>Kitne log aaye, dekho.</div>
+  </div>
+  <footer>© <span id="yr"></span> Shortly</footer>
+</div>
+<script>document.getElementById("host").textContent=location.host+"/";document.getElementById("yr").textContent=new Date().getFullYear();</script>
+<script src="/app.js"></script>
+</body></html>
